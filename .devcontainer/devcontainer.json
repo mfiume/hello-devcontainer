@@ -1,0 +1,49 @@
+{
+  "name": "Hello DevContainer",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+
+  // Configure ports for the Flask app
+  "forwardPorts": [5000],
+  "portsAttributes": {
+    "5000": {
+      "label": "Flask App",
+      "onAutoForward": "notify"
+    }
+  },
+
+  // Set the working directory
+  "workspaceFolder": "/workspace",
+
+  // Install VS Code extensions
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": true,
+        "python.formatting.autopep8Path": "/usr/local/bin/autopep8",
+        "python.formatting.blackPath": "/usr/local/bin/black",
+        "python.formatting.provider": "black"
+      }
+    }
+  },
+
+  // Run commands after container is created
+  "postCreateCommand": "pip install -r requirements.txt",
+
+  // Run commands when starting the container
+  "postStartCommand": "echo 'Dev container is ready! Run: python app.py'",
+
+  // Keep container running
+  "overrideCommand": false,
+
+  // Run as non-root user
+  "remoteUser": "vscode"
+}
